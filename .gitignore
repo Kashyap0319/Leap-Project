@@ -1,0 +1,28 @@
+# General
+.DS_Store
+.idea/
+.vscode/
+*.iml
+node_modules/
+build/
+out/
+.gradle/
+**/target/
+.env
+.env.local
+coverage/
+logs/
+*.log
+
+# Next.js
+.next/
+.vercel/
+
+# Kotlin/Gradle
+**/.kotlin_metadata/
+**/.gradle/
+**/build/
+
+# Generated
+packages/shared-contracts/generated/
+**/dist/

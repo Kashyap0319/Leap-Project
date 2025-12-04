@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: collector-service
+  data:
+    mongodb:
+      uuid-representation: standard
+
+mongo:
+  primary:
+    uri: ${MONGO_PRIMARY_URI:mongodb://localhost:27017/api-observability-primary}
+    maxPoolSize: ${MONGO_PRIMARY_POOL:100}
+  secondary:
+    uri: ${MONGO_SECONDARY_URI:mongodb://localhost:27018/api-observability-meta}
+    maxPoolSize: ${MONGO_SECONDARY_POOL:50}
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:local-secret}
+    issuer: api-observability
+
+rate-limits:
+  default-rps: 100
+  service-overrides: {}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    root: INFO
+    com.leap.apm.collector: DEBUG

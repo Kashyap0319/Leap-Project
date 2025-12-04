@@ -1,0 +1,3 @@
+rootProject.name = 'api-observability-platform'
+include 'clients:kotlin-tracker'
+include 'services:collector-service'

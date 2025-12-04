@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  mongo-primary:
+    image: mongo:7.0
+    container_name: api-observability-primary
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_primary_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: api_observability_primary
+
+  mongo-meta:
+    image: mongo:7.0
+    container_name: api-observability-meta
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_meta_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: api_observability_meta
+
+volumes:
+  mongo_primary_data:
+  mongo_meta_data:
